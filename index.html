@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071510"><title>Caption Lifestyle | Staff Portal</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+</head>
+<body>
+<div class="ambient"></div>
+<header class="top"><div class="brand"><div class="mark">CL</div><div><b>CAPTION LIFESTYLE LTD.</b><small>STAFF ATTENDANCE & PAYROLL</small></div></div><span class="branch">SIRAJGANJ-17</span></header>
+<main>
+<section class="hero"><p class="eyebrow">SECURE EMPLOYEE WORKSPACE</p><h1>People. Performance.<br><em>Progress.</em></h1><p class="sub">Staff attendance, leave requests and salary information in one secure portal.</p></section>
+<section class="panel" id="authPanel">
+<div class="tabs"><button class="tab active" data-tab="login">Login</button><button class="tab" data-tab="signup">Staff Signup</button></div>
+<form id="loginForm" class="form">
+<h2>Welcome back</h2><label>Email address<input id="loginEmail" type="email" required autocomplete="username"></label><label>Password<input id="loginPassword" type="password" required autocomplete="current-password"></label><button class="primary">Secure Login <span>→</span></button>
+</form>
+<form id="signupForm" class="form hidden">
+<h2>Create staff account</h2><p class="hint">Signup করলে Admin approval না পাওয়া পর্যন্ত account inactive থাকবে।</p>
+<label>Full Name<input id="fullName" required maxlength="120"></label>
+<label>Employee ID<input id="employeeId" maxlength="40" placeholder="আপনার Employee ID"></label>
+<label>Designation<select id="designation" required><option value="">Select designation</option><option>Branch Manager</option><option>Assistant Manager</option><option>Cashier</option><option>Senior Sales Executive</option><option>Sales Executive</option><option>Casual Sales Executive</option></select></label>
+<label>Mobile Number<input id="phone" required inputmode="tel" placeholder="01XXXXXXXXX" maxlength="20"></label>
+<label>Email address<input id="signupEmail" type="email" required autocomplete="email"></label>
+<label>Password<input id="signupPassword" type="password" minlength="8" required autocomplete="new-password"></label>
+<label>Confirm Password<input id="confirmPassword" type="password" minlength="8" required autocomplete="new-password"></label>
+<button class="primary">Submit Signup <span>→</span></button>
+</form>
+<div id="message" class="message" role="status"></div>
+</section>
+<section id="dashboard" class="panel hidden">
+<div class="dashhead"><div><p class="eyebrow">ACCOUNT WORKSPACE</p><h2 id="welcome">Dashboard</h2><p id="roleLine" class="hint"></p></div><button id="logout" class="secondary">Logout</button></div>
+<div id="staffView" class="hidden"><div class="notice">আপনার Staff Dashboard-এর attendance, leave ও salary modules পরবর্তী সংযুক্ত ধাপে যুক্ত হবে। বর্তমানে account/profile access যাচাই করা হচ্ছে।</div><div class="statgrid"><div class="stat"><small>Designation</small><b id="staffDesignation">—</b></div><div class="stat"><small>Account</small><b>Active</b></div></div></div>
+<div id="adminView" class="hidden"><h3>Pending Staff Approval</h3><p class="hint">নতুন Signup-গুলো এখানে দেখাবে। যাচাই করে Activate করুন।</p><div id="pendingList" class="pending">Loading…</div><h3>All Staff</h3><div id="staffList" class="pending">Loading…</div></div>
+</section>
+<footer>© CAPTION LIFESTYLE LTD. · S.S Road, VIP More, Sirajganj · 01898881761</footer>
+</main>
+<script src="app.js"></script>
+</body></html>
